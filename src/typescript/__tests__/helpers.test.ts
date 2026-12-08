@@ -1,7 +1,13 @@
 import * as t from '@babel/types'
 import {describe, expect, test} from 'vitest'
 
-import {generateCode, normalizePrintablePath, tsDeclareGlobal, tsDeclareModule} from '../helpers.js'
+import {
+  generateCode,
+  normalizePrintablePath,
+  tsDeclareGlobal,
+  tsDeclareModule,
+  tsUnion,
+} from '../helpers.js'
 
 describe('tsDeclareGlobal', () => {
   test('prints a `declare global` block', () => {
@@ -24,6 +30,30 @@ describe('tsDeclareModule', () => {
     expect(generateCode(declaration)).toBe(
       'declare module "@sanity/client" {\n  interface SanityQueries {}\n}\n\n',
     )
+  })
+})
+
+function unionAlias(types: string[]) {
+  return generateCode(
+    t.tsTypeAliasDeclaration(
+      t.identifier('T'),
+      null,
+      tsUnion(types.map((name) => t.tsTypeReference(t.identifier(name)))),
+    ),
+  )
+}
+
+describe('tsUnion', () => {
+  test('prints no members as `never`', () => {
+    expect(unionAlias([])).toBe('type T = never;\n\n')
+  })
+
+  test('prints one member on its own, without a leading `|`', () => {
+    expect(unionAlias(['A'])).toBe('type T = A;\n\n')
+  })
+
+  test('prints several members joined by `|`, without a leading `|`', () => {
+    expect(unionAlias(['A', 'B', 'C'])).toBe('type T = A | B | C;\n\n')
   })
 })
 
