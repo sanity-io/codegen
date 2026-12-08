@@ -10,3 +10,4 @@ lockfile:
   format: v13
 minimumReleaseAgeExclude:
   - groq-js@2.0.3
+  - groq@7.0.0
