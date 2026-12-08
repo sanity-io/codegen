@@ -1,5 +1,11 @@
 # Change Log
 
+## 8.3.6
+
+### Patch Changes
+
+- print single-member unions without a leading `|` on `@babel/generator` 7.29.17 and later ([#197](https://github.com/sanity-io/codegen/pull/197)) ([c747a95](https://github.com/sanity-io/codegen/commit/c747a9537711c5a1ef7acf62bd28833c0ce0717d))
+
 ## 8.3.5
 
 ### Patch Changes
