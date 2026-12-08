@@ -1,5 +1,11 @@
 # Change Log
 
+## 8.3.5
+
+### Patch Changes
+
+- **deps:** allow groq v7 alongside v6 ([#195](https://github.com/sanity-io/codegen/pull/195)) ([2750303](https://github.com/sanity-io/codegen/commit/2750303049877fce4808fb6ba25e020a44e64b1c))
+
 ## 8.3.4
 
 ### Patch Changes
