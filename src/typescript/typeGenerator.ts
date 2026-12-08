@@ -23,6 +23,7 @@ import {
   normalizePrintablePath,
   tsDeclareGlobal,
   tsDeclareModule,
+  tsUnion,
 } from './helpers.js'
 import {SchemaTypeGenerator} from './schemaTypeGenerator.js'
 import {
@@ -152,9 +153,7 @@ export class TypeGenerator {
         t.tsTypeAliasDeclaration(
           ALL_SANITY_SCHEMA_TYPES,
           null,
-          schemaTypes.length > 0
-            ? t.tsUnionType(schemaTypes.map(({id}) => t.tsTypeReference(id)))
-            : t.tsNeverKeyword(),
+          tsUnion(schemaTypes.map(({id}) => t.tsTypeReference(id))),
         ),
       )
       const code = generateCode(ast)
@@ -360,7 +359,7 @@ export class TypeGenerator {
               t.tsPropertySignature(
                 t.stringLiteral(projection),
                 t.tsTypeAnnotation(
-                  t.tsUnionType(types.map((type) => t.tsTypeReference(t.identifier(type)))),
+                  tsUnion(types.map((type) => t.tsTypeReference(t.identifier(type)))),
                 ),
               ),
             ),
@@ -435,9 +434,7 @@ export class TypeGenerator {
     return Object.entries(typesByQuerystring).map(([query, types]) =>
       t.tsPropertySignature(
         t.stringLiteral(query),
-        t.tsTypeAnnotation(
-          t.tsUnionType(types.map((type) => t.tsTypeReference(t.identifier(type)))),
-        ),
+        t.tsTypeAnnotation(tsUnion(types.map((type) => t.tsTypeReference(t.identifier(type))))),
       ),
     )
   }

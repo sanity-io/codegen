@@ -18,6 +18,7 @@ import {
   getFilterArrayUnionType,
   getUniqueIdentifierForName,
   isIdentifierName,
+  tsUnion,
   weakMapMemo,
 } from './helpers.js'
 import {type ExtractedQuery, type TypeEvaluationStats} from './types.js'
@@ -305,9 +306,7 @@ export class SchemaTypeGenerator {
 
   // Helper function used to generate TS types for union type nodes.
   private generateUnionTsType(typeNode: UnionTypeNode): t.TSType {
-    if (typeNode.of.length === 0) return t.tsNeverKeyword()
-    if (typeNode.of.length === 1) return this.generateTsType(typeNode.of[0]!)
-    return t.tsUnionType(typeNode.of.map((node) => this.generateTsType(node)))
+    return tsUnion(typeNode.of.map((node) => this.generateTsType(node)))
   }
 }
 

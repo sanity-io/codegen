@@ -102,6 +102,14 @@ export function tsDeclareModule(name: string, body: t.Statement[]): t.TSModuleDe
   return declaration
 }
 
+export function tsUnion(types: t.TSType[]): t.TSType {
+  if (types.length === 0) return t.tsNeverKeyword()
+  // `@babel/generator` 7.29.17 and later print a one-member union with a leading `|`, so a lone
+  // member is returned as is instead of wrapped.
+  if (types.length === 1) return types[0]!
+  return t.tsUnionType(types)
+}
+
 export function getFilterArrayUnionType(
   typeNode: ArrayTypeNode,
   predicate: (unionTypeNode: UnionTypeNode['of'][number]) => boolean,
