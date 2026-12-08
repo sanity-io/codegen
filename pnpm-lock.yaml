@@ -226,8 +226,8 @@ snapshots:
 					"version": "11.1.0",
 				},
 				"groq": {
-					"specifier": "^6.24.0",
-					"version": "6.24.0",
+					"specifier": "^6.24.0 || ^7.0.0",
+					"version": "7.0.0",
 				},
 				"groq-js": {
 					"specifier": "^2.0.3",
@@ -11130,6 +11130,11 @@ snapshots:
 		"groq@6.24.0": {
 			"integrity": "sha512-HzSEcR/exLPAyvOdpzkn+UXYIrp5aYNFzVnAv2IB+XTRXQlkbczhmItJ5xXewbpxqDxJkjowaYT7ovbV0Z+sTg==",
 			"engines": {"node": ">=22.12"},
+		},
+
+		"groq@7.0.0": {
+			"integrity": "sha512-xqYVaQTR9CpJUyI6Pt+cXC8D7Rck8Prxhm31bw74xreYtH0qV+FUKQuoJU6cRJ9anZ8qM807xk/kkNorCLf8ig==",
+			"engines": {"node": ">=22.21"},
 		},
 
 		"gunzip-maybe@1.4.2": {
